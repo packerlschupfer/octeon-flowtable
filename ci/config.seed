@@ -6,10 +6,14 @@
 # clean base, NOT to reproduce any particular gateway's package selection. Add your
 # own packages downstream.
 
-# --- Target: EdgeRouter Lite only ---
+# --- Targets: EdgeRouter Lite + UniFi Security Gateway (USG-3P), both CN5020 ---
+# Per-device rootfs keeps the USG's LED/button packages out of the ERLite image.
 CONFIG_TARGET_octeon=y
 CONFIG_TARGET_octeon_generic=y
-CONFIG_TARGET_octeon_generic_DEVICE_ubnt_edgerouter-lite=y
+CONFIG_TARGET_MULTI_PROFILE=y
+CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+CONFIG_TARGET_DEVICE_octeon_generic_DEVICE_ubnt_edgerouter-lite=y
+CONFIG_TARGET_DEVICE_octeon_generic_DEVICE_ubnt_unifi-usg=y
 
 # --- The clean-room hardware flow offload ---
 # Pulls in its flowtable deps (kmod-nft-offload, kmod-nf-flow) via the package DEPENDS;

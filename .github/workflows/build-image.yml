@@ -146,15 +146,17 @@ jobs:
           out="$GITHUB_WORKSPACE/release"
           mkdir -p "$out"
           bin=bin/targets/octeon/generic
-          # All variants build the same device, so image filenames collide — prefix
+          # All variants build the same devices, so image filenames collide — prefix
           # everything with the variant name.
-          for f in $bin/*edgerouter-lite* $bin/packages/*octeon-flowtable*; do
+          for f in $bin/*edgerouter-lite* $bin/*unifi-usg* $bin/packages/*octeon-flowtable*; do
             [ -e "$f" ] && cp -v "$f" "$out/${{ matrix.variant }}-$(basename "$f")"
           done
           ( cd "$out" && sha256sum ${{ matrix.variant }}-* > "sha256sums-${{ matrix.variant }}.txt" )
           echo "== ${{ matrix.variant }} release contents =="; ls -la "$out"
           ls "$out/${{ matrix.variant }}-"*edgerouter-lite* >/dev/null 2>&1 \
             || { echo "no edgerouter-lite image produced for ${{ matrix.variant }}"; exit 1; }
+          ls "$out/${{ matrix.variant }}-"*unifi-usg*sysupgrade* >/dev/null 2>&1 \
+            || { echo "no unifi-usg image produced for ${{ matrix.variant }}"; exit 1; }
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -183,7 +185,7 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" $files \
             --repo "$GITHUB_REPOSITORY" \
             --title "octeon-flowtable ${GITHUB_REF_NAME}" \
-            --notes "Prebuilt OpenWrt images for the EdgeRouter Lite (Octeon+ CN5020) with the clean-room hardware flow offload.
+            --notes "Prebuilt OpenWrt images for the EdgeRouter Lite and the UniFi Security Gateway USG-3P (both Octeon+ CN5020) with the clean-room hardware flow offload. The USG-3P images are community-tested (#20), not tested by us.
 
           Three variants (prefixed in the asset names):
           - **lean** — offload + conntrack/tcpdump; a clean base to add your own packages to.

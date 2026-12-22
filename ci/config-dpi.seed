@@ -3,10 +3,14 @@
 # stays offloaded. The workflow also adds the fw4 flow_offloading_gate patch for this
 # variant only. See src/flowclassd/README.md and src/trafficd/README.md (privacy note).
 
-# --- Target: EdgeRouter Lite only ---
+# --- Targets: EdgeRouter Lite + UniFi Security Gateway (USG-3P), both CN5020 ---
+# Per-device rootfs keeps the USG's LED/button packages out of the ERLite image.
 CONFIG_TARGET_octeon=y
 CONFIG_TARGET_octeon_generic=y
-CONFIG_TARGET_octeon_generic_DEVICE_ubnt_edgerouter-lite=y
+CONFIG_TARGET_MULTI_PROFILE=y
+CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+CONFIG_TARGET_DEVICE_octeon_generic_DEVICE_ubnt_edgerouter-lite=y
+CONFIG_TARGET_DEVICE_octeon_generic_DEVICE_ubnt_unifi-usg=y
 
 # --- Hardware flow offload ---
 CONFIG_PACKAGE_kmod-octeon-flowtable=y

@@ -157,7 +157,8 @@ jobs:
             dev=$(basename "$t" -squashfs-sysupgrade.tar)
             w=$(mktemp -d)
             tar xf "$t" -C "$w"
-            staging_dir/host/bin/unsquashfs4 -q -d "$w/r" "$w"/sysupgrade-*/root >/dev/null
+            # only the package database: a full unpack needs root for /dev nodes
+            staging_dir/host/bin/unsquashfs4 -q -d "$w/r" "$w"/sysupgrade-*/root lib/apk/db/installed >/dev/null
             awk '/^P:/{p=substr($0,3)} /^V:/{print p " - " substr($0,3)}' "$w/r/lib/apk/db/installed" \
               | sort > "$out/${{ matrix.variant }}-$dev.manifest"
             rm -rf "$w"

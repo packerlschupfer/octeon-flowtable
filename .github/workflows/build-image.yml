@@ -151,6 +151,18 @@ jobs:
           for f in $bin/*edgerouter-lite* $bin/*unifi-usg* $bin/packages/*octeon-flowtable*; do
             [ -e "$f" ] && cp -v "$f" "$out/${{ matrix.variant }}-$(basename "$f")"
           done
+          # Multi-profile builds write no per-device .manifest, so derive one per image
+          # from the rootfs package database (same "name - version" format as before).
+          for t in $bin/*-squashfs-sysupgrade.tar; do
+            dev=$(basename "$t" -squashfs-sysupgrade.tar)
+            w=$(mktemp -d)
+            tar xf "$t" -C "$w"
+            staging_dir/host/bin/unsquashfs4 -q -d "$w/r" "$w"/sysupgrade-*/root >/dev/null
+            awk '/^P:/{p=substr($0,3)} /^V:/{print p " - " substr($0,3)}' "$w/r/lib/apk/db/installed" \
+              | sort > "$out/${{ matrix.variant }}-$dev.manifest"
+            rm -rf "$w"
+            test -s "$out/${{ matrix.variant }}-$dev.manifest" || { echo "empty manifest for $dev"; exit 1; }
+          done
           ( cd "$out" && sha256sum ${{ matrix.variant }}-* > "sha256sums-${{ matrix.variant }}.txt" )
           echo "== ${{ matrix.variant }} release contents =="; ls -la "$out"
           ls "$out/${{ matrix.variant }}-"*edgerouter-lite* >/dev/null 2>&1 \

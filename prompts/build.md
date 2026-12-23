@@ -30,7 +30,7 @@ put it in the `bootcmd`.
 cp src/staging-patches/120-octeon-flowtable-hooks.patch \
    <openwrt>/target/linux/octeon/patches-6.18/
 # verify it applies clean (optional):
-#   tar xf dl/linux-6.18.60.tar.xz && cd linux-6.18.60 && \
+#   tar xf dl/linux-6.18.68.tar.xz && cd linux-6.18.68 && \
 #   patch -p1 --dry-run < .../120-octeon-flowtable-hooks.patch
 ```
 
@@ -52,7 +52,7 @@ Or just select **kmod-octeon-flowtable** (drop `package/octeon-flowtable` into
 When you edit the staging hook (ethernet-rx/tx), a full `make` is slow. Incremental:
 
 ```sh
-cd <openwrt>/build_dir/target-*/linux-octeon_generic/linux-6.18.60
+cd <openwrt>/build_dir/target-*/linux-octeon_generic/linux-6.18.68
 make ARCH=mips CROSS_COMPILE=<tc>/mips64-openwrt-linux-musl- vmlinux -j$(nproc)
 ```
 

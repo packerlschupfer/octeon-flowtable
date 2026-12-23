@@ -89,7 +89,7 @@ default (it would pull all slow-path work onto one core). Background:
 3. Apply the kernel and cmdline tuning above.
 
 Step by step: [`docs/BUILDING.md`](docs/BUILDING.md). The CI build is pinned
-(OpenWrt `382a2109`, kernel 6.18.60, pinned feeds); its configuration is in
+(OpenWrt `69400810`, kernel 6.18.68, pinned feeds); its configuration is in
 [`ci/`](ci/). Pushing a `v*` tag builds and publishes a release; `workflow_dispatch`
 builds without publishing.
 

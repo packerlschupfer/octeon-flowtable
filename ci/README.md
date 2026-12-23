@@ -38,7 +38,7 @@ kernel gets no stable updates by itself: bump the pin, or add a backport under
 
 Everything is pinned so a given tag reproduces:
 
-- **OpenWrt**: `OPENWRT_REF` in the workflow (`382a2109`, main @ 2026-11-01, kernel 6.18.60).
+- **OpenWrt**: `OPENWRT_REF` in the workflow (`69400810`, main @ 2026-12-23, kernel 6.18.68).
 - **packages feed**: the `^<rev>` in `feeds.conf`.
 - The driver `.c` and the staging patch are in this repo.
 
@@ -60,7 +60,7 @@ much faster. Free for public repos.
 
 ```sh
 git clone https://git.openwrt.org/openwrt/openwrt.git && cd openwrt
-git checkout 382a2109c849a45873aa908b4912fab667f603a0
+git checkout 6940081090f51d46b54afe50891fa724056656e4
 cp /path/to/octeon-flowtable/ci/feeds.conf feeds.conf
 echo "src-link flowoffload /path/to/octeon-flowtable/package" >> feeds.conf
 ./scripts/feeds update -a && ./scripts/feeds install -a -p flowoffload

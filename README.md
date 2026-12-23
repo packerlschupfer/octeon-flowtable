@@ -69,12 +69,13 @@ runbooks: [`prompts/`](prompts/).
 ## Prebuilt image
 
 Don't want to build the toolchain yourself? Tagged releases ship ready-to-flash
-EdgeRouter Lite images on the [Releases](../../releases) page, built by CI straight
+images for the EdgeRouter Lite and the UniFi Security Gateway USG-3P on the [Releases](../../releases) page, built by CI straight
 from this repo (GitHub Actions → [`build-image.yml`](.github/workflows/build-image.yml)).
 The kernel already carries the staging hook patch and the offload tuning
 (CVMSEG=2, `receive_group_order=1`); `kmod-octeon-flowtable` is preinstalled.
 
-Three variants are published (asset names prefixed `lean-` / `router-` / `dpi-`):
+Three variants are published for each device (asset names prefixed `lean-` / `router-` / `dpi-`,
+then `ubnt_edgerouter-lite` or `ubnt_unifi-usg`):
 
 - **lean** — offload + `conntrack`/`tcpdump`; a clean base to add your own packages to.
 - **router** — lean + LuCI web UI + WireGuard, for a more turnkey home router.
@@ -126,13 +127,16 @@ combination, byte-exact), extracted straight from the driver source.
 
 Tested on the [ERLite-3](https://openwrt.org/toh/ubiquiti/edgerouter_lite) / CN5020
 against OpenWrt's kernel 6.18.60 (see that page for the device's hardware specs,
-serial-console pinout, and the stock OpenWrt install/recovery procedure). The
+serial-console pinout, and the stock OpenWrt install/recovery procedure).
+Community-tested on the [UniFi Security Gateway USG-3P](https://openwrt.org/toh/ubiquiti/unifi_security_gateway)
+(same CN5020): 927-939 Mbit/s NAT with hardware offload, see #20. We have no USG
+ourselves, so its images are built by CI but not tested by us. The
 CN50xx is a ~2008-era Octeon Plus part, long since discontinued; this exists
 because it's a tractable hardware-fast-path target on cheap silicon, not because
 the world needs another router stack. Hardware ceilings (PIP
 parses ≤ 2 VLAN tags; the flowtable offloads TCP/UDP/GRE only; v6 extension
-headers go slow-path) are documented in `docs/FUTURE-WORK.md`. PPPoE: IPv4 is
-hardware-verified; IPv6-over-PPPoE is implemented but not yet bench-tested; the
+headers go slow-path) are documented in `docs/FUTURE-WORK.md`. PPPoE: IPv4 and
+IPv6 are hardware-verified; the
 offload MTU is the port MTU minus 8 (1492), so a `pppoe` device configured
 lower than that is not honoured by the fast path. VPN: transit
 WireGuard/IPsec-NAT-T is already offloaded (it's UDP); VPN *termination* is crypto,
